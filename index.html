@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Agro Sustentável - Norte do Paraná</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">
+            <h1>🌱 Agro Sustentável</h1>
+            <p>Londrina e Norte do Paraná</p>
+        </div>
+        <div class="nav-links">
+            <a href="#" onclick="showSection('home')">Início</a>
+            <a href="#" onclick="showSection('desafios')">Desafios</a>
+            <a href="#" onclick="showSection('solucoes')">Soluções</a>
+            <a href="#" onclick="showSection('contato')">Contato</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container" id="main-content">
+    <!-- Home Section -->
+    <div id="home-section">
+        <div class="hero">
+            <h2>🌾 Equilíbrio entre Produção e Meio Ambiente</h2>
+            <p>Construindo um futuro sustentável para o agronegócio do norte paranaense</p>
+        </div>
+
+        <div class="section-title">📊 Desafios da Região</div>
+        <div class="cards-grid" id="desafios-grid">
+            <!-- Cards preenchidos via JS -->
+        </div>
+
+        <div class="simulator">
+            <h3>🔍 Diagnóstico Rápido de Sustentabilidade</h3>
+            <p>Responda as perguntas abaixo e descubra o nível de sustentabilidade da sua propriedade:</p>
+            <div class="question">
+                <label>1. Qual o tipo de cultivo predominante?</label>
+                <select id="cultivo">
+                    <option value="monocultura">Monocultura de soja/milho</option>
+                    <option value="rotacao">Rotação de culturas</option>
+                    <option value="diversificado">Sistema diversificado (agrofloresta, integração)</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>2. Como é feito o manejo do solo?</label>
+                <select id="manejo">
+                    <option value="convencional">Preparo convencional (aração/gradação)</option>
+                    <option value="plantiodireto">Plantio direto</option>
+                    <option value="conservacionista">Sistema conservacionista avançado</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>3. Como controla pragas e doenças?</label>
+                <select id="pragas">
+                    <option value="quimico">Agroquímicos em alta frequência</option>
+                    <option value="integrado">Manejo integrado com monitoramento</option>
+                    <option value="biologico">Controle biológico predominante</option>
+                </select>
+            </div>
+            <button onclick="calcularSustentabilidade()">Calcular Pontuação</button>
+            <div id="resultado-simulador" class="result"></div>
+        </div>
+
+        <div class="chart-container">
+            <h3>📈 Impacto da Monocultura vs. Sistemas Sustentáveis</h3>
+            <canvas id="impactChart"></canvas>
+            <p style="font-size: 0.8rem; text-align: center; margin-top: 0.5rem;">*Dados simulados com base em estudos da região norte do Paraná</p>
+        </div>
+    </div>
+
+    <!-- Desafios Section -->
+    <div id="desafios-section" style="display: none;">
+        <div class="section-title">⚠️ Principais Desafios Enfrentados</div>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterDesafios('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterDesafios('pequeno')">Pequeno Produtor</button>
+            <button class="filter-btn" onclick="filterDesafios('medio')">Médio Produtor</button>
+            <button class="filter-btn" onclick="filterDesafios('grande')">Grande Produtor</button>
+        </div>
+        <div class="cards-grid" id="desafios-list"></div>
+    </div>
+
+    <!-- Soluções Section -->
+    <div id="solucoes-section" style="display: none;">
+        <div class="section-title">💡 Soluções e Práticas Sustentáveis</div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Rotação de Culturas</h3>
+                <p>Alternar soja com milho, feijão, crotalária e aveia preta para quebrar ciclos de pragas e melhorar a saúde do solo.</p>
+                <div class="card-badge">Benefício: +30% produtividade sustentável</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌿</div>
+                <h3>Plantio Direto na Palha</h3>
+                <p>Manter cobertura vegetal permanente reduz erosão, aumenta matéria orgânica e retém umidade.</p>
+                <div class="card-badge">Reduz erosão em até 80%</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🐞</div>
+                <h3>Controle Biológico</h3>
+                <p>Uso de fungos, bactérias e insetos benéficos para combater pragas sem contaminar o ambiente.</p>
+                <div class="card-badge">Menos custo com químicos</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌳</div>
+                <h3>ILPF - Integração Lavoura Pecuária Floresta</h3>
+                <p>Sistema que combina árvores, culturas e animais na mesma área, aumentando renda e biodiversidade.</p>
+                <div class="card-badge">Crédito de carbono</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contato Section -->
+    <div id="contato-section" style="display: none;">
+        <div class="section-title">📞 Compartilhe sua Experiência</div>
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="nome" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Seu e-mail" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="cidade" placeholder="Cidade (ex: Londrina, Rolândia...)" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="mensagem" rows="4" placeholder="Conte quais desafios você enfrenta na sua propriedade..." required></textarea>
+                </div>
+                <button type="submit">Enviar Relato</button>
+            </form>
+            <div id="form-feedback" style="margin-top: 1rem; color: green;"></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>🌱 Agro Sustentável - Norte do Paraná | Dados baseados em pesquisas da região de Londrina</p>
+    <p>Junte-se a nós por um futuro equilibrado entre produção e meio ambiente</p>
+</footer>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-text"></p>
+    </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -3,158 +3,180 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Agro Sustentável - Norte do Paraná</title>
+    <meta name="description" content="Agro Forte - Estufas sustentáveis para restaurantes, famílias rurais, escolas, moradores urbanos e pequenos agricultores. Equilíbrio entre produção e meio ambiente.">
+    <meta name="author" content="Agro Forte">
+    <title>Agro Forte | Estufas para todos - Futuro Sustentável</title>
+    <link rel="icon" href="img/estufa1.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
-<header>
-    <nav>
-        <div class="logo">
-            <h1>🌱 Agro Sustentável</h1>
-            <p>Londrina e Norte do Paraná</p>
-        </div>
-        <div class="nav-links">
-            <a href="#" onclick="showSection('home')">Início</a>
-            <a href="#" onclick="showSection('desafios')">Desafios</a>
-            <a href="#" onclick="showSection('solucoes')">Soluções</a>
-            <a href="#" onclick="showSection('contato')">Contato</a>
-        </div>
-    </nav>
-</header>
-
-<main class="container" id="main-content">
-    <!-- Home Section -->
-    <div id="home-section">
-        <div class="hero">
-            <h2>🌾 Equilíbrio entre Produção e Meio Ambiente</h2>
-            <p>Construindo um futuro sustentável para o agronegócio do norte paranaense</p>
-        </div>
-
-        <div class="section-title">📊 Desafios da Região</div>
-        <div class="cards-grid" id="desafios-grid">
-            <!-- Cards preenchidos via JS -->
-        </div>
-
-        <div class="simulator">
-            <h3>🔍 Diagnóstico Rápido de Sustentabilidade</h3>
-            <p>Responda as perguntas abaixo e descubra o nível de sustentabilidade da sua propriedade:</p>
-            <div class="question">
-                <label>1. Qual o tipo de cultivo predominante?</label>
-                <select id="cultivo">
-                    <option value="monocultura">Monocultura de soja/milho</option>
-                    <option value="rotacao">Rotação de culturas</option>
-                    <option value="diversificado">Sistema diversificado (agrofloresta, integração)</option>
-                </select>
+<div class="header-hero-unificado">
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                <h1>🌱 Agro Forte</h1>
+                <p>estufas para todos · futuro sustentável</p>
             </div>
-            <div class="question">
-                <label>2. Como é feito o manejo do solo?</label>
-                <select id="manejo">
-                    <option value="convencional">Preparo convencional (aração/gradação)</option>
-                    <option value="plantiodireto">Plantio direto</option>
-                    <option value="conservacionista">Sistema conservacionista avançado</option>
-                </select>
-            </div>
-            <div class="question">
-                <label>3. Como controla pragas e doenças?</label>
-                <select id="pragas">
-                    <option value="quimico">Agroquímicos em alta frequência</option>
-                    <option value="integrado">Manejo integrado com monitoramento</option>
-                    <option value="biologico">Controle biológico predominante</option>
-                </select>
-            </div>
-            <button onclick="calcularSustentabilidade()">Calcular Pontuação</button>
-            <div id="resultado-simulador" class="result"></div>
+            <nav class="nav">
+                <a href="#impacto">Impacto</a>
+                <a href="index2.html">Soluções</a>
+                <a href="#contatos">Contato</a>
+            </nav>
+            <button class="menu-mobile" id="menuMobileBtn" aria-label="Menu">☰</button>
         </div>
+    </header>
 
-        <div class="chart-container">
-            <h3>📈 Impacto da Monocultura vs. Sistemas Sustentáveis</h3>
-            <canvas id="impactChart"></canvas>
-            <p style="font-size: 0.8rem; text-align: center; margin-top: 0.5rem;">*Dados simulados com base em estudos da região norte do Paraná</p>
+    <div class="hero">
+        <div class="container">
+            <h2>🌿 Equilíbrio entre produção e meio ambiente</h2>
         </div>
     </div>
+</div>
 
-    <!-- Desafios Section -->
-    <div id="desafios-section" style="display: none;">
-        <div class="section-title">⚠️ Principais Desafios Enfrentados</div>
-        <div class="filters">
-            <button class="filter-btn active" onclick="filterDesafios('todos')">Todos</button>
-            <button class="filter-btn" onclick="filterDesafios('pequeno')">Pequeno Produtor</button>
-            <button class="filter-btn" onclick="filterDesafios('medio')">Médio Produtor</button>
-            <button class="filter-btn" onclick="filterDesafios('grande')">Grande Produtor</button>
-        </div>
-        <div class="cards-grid" id="desafios-list"></div>
-    </div>
+<main>
+    <div class="container">
+        <section id="perfis">
+            <h2 class="section-title">👥 Para cada realidade, uma estufa sustentável</h2>
+            <div class="cards-grid" id="cardsGrid">
+                <div class="card-expansivo" data-perfil="restaurante">
+                    <div class="imgbox">
+                        <img src="img/restaurante.jpg" alt="Restaurante com estufa sustentável">
+                    </div>
+                    <div class="content-expansivo">
+                        <h3>Restaurantes</h3>
+                        <div class="descricao-card">Ervas frescas & flores comestíveis</div>
+                        <p class="descricao-card">Cardápio sustentável, redução de custos e rastreabilidade direto da estufa gourmet.</p>
+                        <button class="btn-solucao-card" data-perfil="restaurante">Ver soluções</button>
+                    </div>
+                </div>
 
-    <!-- Soluções Section -->
-    <div id="solucoes-section" style="display: none;">
-        <div class="section-title">💡 Soluções e Práticas Sustentáveis</div>
-        <div class="cards-grid">
-            <div class="card">
-                <div class="card-icon">🔄</div>
-                <h3>Rotação de Culturas</h3>
-                <p>Alternar soja com milho, feijão, crotalária e aveia preta para quebrar ciclos de pragas e melhorar a saúde do solo.</p>
-                <div class="card-badge">Benefício: +30% produtividade sustentável</div>
-            </div>
-            <div class="card">
-                <div class="card-icon">🌿</div>
-                <h3>Plantio Direto na Palha</h3>
-                <p>Manter cobertura vegetal permanente reduz erosão, aumenta matéria orgânica e retém umidade.</p>
-                <div class="card-badge">Reduz erosão em até 80%</div>
-            </div>
-            <div class="card">
-                <div class="card-icon">🐞</div>
-                <h3>Controle Biológico</h3>
-                <p>Uso de fungos, bactérias e insetos benéficos para combater pragas sem contaminar o ambiente.</p>
-                <div class="card-badge">Menos custo com químicos</div>
-            </div>
-            <div class="card">
-                <div class="card-icon">🌳</div>
-                <h3>ILPF - Integração Lavoura Pecuária Floresta</h3>
-                <p>Sistema que combina árvores, culturas e animais na mesma área, aumentando renda e biodiversidade.</p>
-                <div class="card-badge">Crédito de carbono</div>
-            </div>
-        </div>
-    </div>
+                <div class="card-expansivo" data-perfil="familiarural">
+                    <div class="imgbox">
+                        <img src="img/familia_rural.jpg" alt="Família rural com estufa">
+                    </div>
+                    <div class="content-expansivo">
+                        <h3>Famílias Rurais</h3>
+                        <div class="descricao-card">Autossuficiência o ano todo</div>
+                        <p class="descricao-card">Segurança alimentar, renda extra com excedentes e cultivo de medicinais.</p>
+                        <button class="btn-solucao-card" data-perfil="familiarural">Ver soluções</button>
+                    </div>
+                </div>
 
-    <!-- Contato Section -->
-    <div id="contato-section" style="display: none;">
-        <div class="section-title">📞 Compartilhe sua Experiência</div>
-        <div class="contact-form">
-            <form id="contactForm">
-                <div class="form-group">
-                    <input type="text" id="nome" placeholder="Seu nome" required>
+                <div class="card-expansivo" data-perfil="professores">
+                    <div class="imgbox">
+                        <img src="img/escola.jpg" alt="Escola com estufa educativa">
+                    </div>
+                    <div class="content-expansivo">
+                        <h3>Escolas</h3>
+                        <div class="descricao-card">Laboratório vivo pedagógico</div>
+                        <p class="descricao-card">Ciências, empreendedorismo e alimentação saudável na prática com estufa educativa.</p>
+                        <button class="btn-solucao-card" data-perfil="professores">Ver soluções</button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <input type="email" id="email" placeholder="Seu e-mail" required>
+
+                <div class="card-3d" data-perfil="urbanos">
+                    <div class="face1">
+                        <div class="imgbox">
+                            <img src="img/cidade.jpg" alt="Moradores Urbanos">
+                            <h3>Moradores Urbanos</h3>
+                        </div>
+                    </div>
+                    <div class="face2">
+                        <div class="content">
+                            <div class="descricao-destaque-3d">Estufa vertical / varanda</div>
+                            <p>Temperos e medicinais sem agrotóxico, mesmo em pequenos espaços.</p>
+                            <button class="btn-solucao-3d" data-perfil="urbanos">Ver soluções</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <input type="text" id="cidade" placeholder="Cidade (ex: Londrina, Rolândia...)" required>
+
+                <div class="card-3d" data-perfil="agricultor">
+                    <div class="face1">
+                        <div class="imgbox">
+                            <img src="img/familia_rural2.jpg" alt="Pequenos Agricultores">
+                            <h3>Pequenos Agricultores</h3>
+                        </div>
+                    </div>
+                    <div class="face2">
+                        <div class="content">
+                            <div class="descricao-destaque-3d">Alta produtividade + mercado</div>
+                            <p>Estufa de alto valor agregado e conexão com feiras, restaurantes e agroindústria.</p>
+                            <button class="btn-solucao-3d" data-perfil="agricultor">Ver soluções</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <textarea id="mensagem" rows="4" placeholder="Conte quais desafios você enfrenta na sua propriedade..." required></textarea>
+            </div>
+
+            <div id="solucaoDinamica" class="solucao-area">
+                <div id="conteudoSolucao">
+                    <p style="text-align: center;">✨ Clique em um dos perfis acima para ver as soluções personalizadas de estufa + sustentabilidade.</p>
                 </div>
-                <button type="submit">Enviar Relato</button>
-            </form>
-            <div id="form-feedback" style="margin-top: 1rem; color: green;"></div>
-        </div>
+            </div>
+        </section>
+
+        <section id="impacto">
+            <h2 class="section-title">📊 Quanto você pode economizar?</h2>
+            <div class="calculadora-container">
+                <div class="calc-card">
+                    <h3>💧 Economia de água</h3>
+                    <p>Área da estufa (m²)</p>
+                    <input type="number" id="areaAgua" value="20" min="1">
+                    <button id="calcAgua">Calcular economia</button>
+                    <div id="resultAgua" class="result">Estufa economiza até 64% de água</div>
+                </div>
+                <div class="calc-card">
+                    <h3>🌎 Carbono evitado</h3>
+                    <p>Escolha seu perfil</p>
+                    <select id="tipoPerfilCarbono">
+                        <option value="restaurante">Restaurante (ervas e flores)</option>
+                        <option value="familiarural">Família rural</option>
+                        <option value="urbano">Morador urbano</option>
+                        <option value="agricultor">Pequeno agricultor</option>
+                        <option value="escola">Escola/professores</option>
+                    </select>
+                    <button id="calcCarbono">Calcular impacto</button>
+                    <div id="resultCarbono" class="result">Redução de CO₂ ao produzir localmente</div>
+                </div>
+            </div>
+            <p class="impacto-nota">🌿 Cultivar perto de quem consome = menos transporte + mais sabor e saúde.</p>
+        </section>
     </div>
 </main>
 
-<footer>
-    <p>🌱 Agro Sustentável - Norte do Paraná | Dados baseados em pesquisas da região de Londrina</p>
-    <p>Junte-se a nós por um futuro equilibrado entre produção e meio ambiente</p>
-</footer>
-
-<!-- Modal -->
-<div id="modal" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" onclick="closeModal()">&times;</span>
-        <h3 id="modal-title"></h3>
-        <p id="modal-text"></p>
+<footer id="contatos">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>🌱 Agro Forte</h3>
+                <p>"Futuro sustentável: equilíbrio entre produção e meio ambiente"</p>
+            </div>
+            
+            <div class="footer-social">
+                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <img src="img/facebook.png" alt="Facebook">
+                </a>
+                <a href="https://www.google.com.br" aria-label="E-mail">
+                    <img src="img/email.png" alt="E-mail">
+                </a>
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <img src="img/instagram.png" alt="Instagram">
+                </a>
+                <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <img src="img/whatsApp.png" alt="WhatsApp">
+                </a>
+            </div>
+           
+            <div class="footer-copy">
+                <p>Site criado para o projeto Agrinho 2026</p>
+                <p>Aluna: Paola M. da Gama</p>
+                <p>Prof. orientador: Vagnes G. Silva</p>
+                <p>Col. Est. Prof. Paulo Freire - NRE - Londrina - PR</p>
+            </div>
+        </div>
     </div>
-</div>
+</footer>
 
 <script src="main.js"></script>
 </body>

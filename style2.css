@@ -1,0 +1,653 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #fefdf6 0%, #f0f7ed 100%);
+    color: #1a2e1a;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 2rem);
+}
+
+/* ========== HEADER + HERO UNIFICADOS ========== */
+.header-hero-unificado {
+    background: linear-gradient(180deg, #0a3b0a 0%, #1a6b1a 55%, #c2e0b9 100%);
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.header {
+    background: transparent;
+    padding: 20px 0 0 0;
+    position: relative;
+    z-index: 10;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.logo {
+    text-align: left;
+}
+
+.logo h1 {
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff, #f9f5cf);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+@supports not (background-clip: text) {
+    .logo h1 {
+        color: white;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+}
+
+.logo p {
+    font-size: 0.75rem;
+    opacity: 0.95;
+    color: #f9f5cf;
+    margin-top: 4px;
+}
+
+.hero {
+    background: transparent;
+    text-align: center;
+    padding: clamp(20px, 5vw, 30px) 20px clamp(40px, 8vw, 65px) 20px;
+    color: white;
+}
+
+.hero h2 {
+    font-size: clamp(1.4rem, 6vw, 2.6rem);
+    color: white;
+    max-width: 900px;
+    margin: 0 auto;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero p {
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    margin-top: 16px;
+    opacity: 0.95;
+}
+
+/* ========== SEÇÕES ========== */
+.section-title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    color: #1c5e1c;
+    margin: 50px 0 30px 0;
+    border-left: 8px solid #f9c74f;
+    padding-left: 24px;
+}
+
+.intro-text {
+    text-align: justify;
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+    color: #3a5a3a;
+    line-height: 1.7;
+}
+
+/* ========== PERFIL DETALHE ========== */
+.perfil-detalhe {
+    margin: 60px 0 80px 0;
+    scroll-margin-top: 100px;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.perfil-icon {
+    font-size: clamp(2rem, 6vw, 3rem);
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    width: clamp(60px, 12vw, 80px);
+    height: clamp(60px, 12vw, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.perfil-header h3 {
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    color: #1a5a1a;
+    font-weight: 700;
+}
+
+.perfil-header p {
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+    color: #6a8a6a;
+    margin-top: 5px;
+}
+
+/* CARDS COM BORDAS QUADRADAS */
+.comparativo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 25px 0;
+}
+
+.vantagens-card, .desvantagens-card {
+    padding: clamp(18px, 3vw, 24px);
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.vantagens-card {
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+}
+
+.desvantagens-card {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+}
+
+.vantagens-card h4, .desvantagens-card h4 {
+    font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+.vantagens-card h4 i, .desvantagens-card h4 i {
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+}
+
+.vantagens-card .lista-itens, .desvantagens-card .lista-itens {
+    list-style: none;
+}
+
+.vantagens-card .lista-itens li, .desvantagens-card .lista-itens li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+    font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+}
+
+.vantagens-card .lista-itens li i {
+    color: #f9c74f;
+    font-size: 0.9rem;
+    margin-top: 2px;
+    min-width: 18px;
+}
+
+.desvantagens-card .lista-itens li i {
+    color: #2c3e50;
+    font-size: 0.9rem;
+    margin-top: 2px;
+    min-width: 18px;
+}
+
+.vantagens-card .lista-itens li strong, .desvantagens-card .lista-itens li strong {
+    font-weight: 700;
+    font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+}
+
+/* Soluções práticas mini cards */
+.solucoes-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.solucao-mini-card {
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    padding: clamp(14px, 2.5vw, 18px) clamp(16px, 3vw, 20px);
+    flex: 1;
+    min-width: 160px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    position: relative;
+}
+
+.solucao-mini-card:hover {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(46, 204, 113, 0.2);
+}
+
+.solucao-mini-card span {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.solucao-mini-card strong {
+    color: #1a6b1a;
+    font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    display: block;
+}
+
+.solucao-mini-card p {
+    font-size: clamp(0.65rem, 2vw, 0.75rem);
+    color: #5a7a5a;
+    margin-top: 6px;
+}
+
+/* ===== CARDS FLUTUANTES RESPONSIVOS ===== */
+[class^="card-flutuante-"] {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: white;
+    border-radius: 24px;
+    padding: 0;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    pointer-events: none;
+    overflow: hidden;
+    width: 500px;
+    max-width: 90vw;
+}
+
+[class*="flutuante"]:hover [class^="card-flutuante-"] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+[class^="card-flutuante-"]::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 14px solid white;
+}
+
+/* Cores dos headers dos cards flutuantes */
+.card-flutuante-gourmet .card-header,
+.card-flutuante-bambu .card-header,
+.card-flutuante-reciclavel .card-header,
+.card-flutuante-vertical .card-header,
+.card-flutuante-tunel .tunel-card-header {
+    background: #2b5e2f;
+}
+
+.card-flutuante-irrigacao .card-header,
+.card-flutuante-captacao .card-header,
+.card-flutuante-turma .card-header,
+.card-flutuante-garrafa .card-header,
+.card-flutuante-cooperativismo .coop-card-header {
+    background: #e67e22;
+}
+
+.card-flutuante-monitoramento .card-header,
+.card-flutuante-compostagem .card-header,
+.card-flutuante-plano .card-header,
+.card-flutuante-led .card-header,
+.card-flutuante-certificacao .cert-card-header {
+    background: #8e44ad;
+}
+
+/* Estilos gerais do conteúdo dos cards flutuantes */
+[class^="card-flutuante-"] .card-header,
+.tunel-card-header, .coop-card-header, .cert-card-header {
+    padding: clamp(14px, 3vw, 18px) clamp(16px, 4vw, 24px);
+}
+
+[class^="card-flutuante-"] .card-header h4,
+.tunel-card-header h4, .coop-card-header h4, .cert-card-header h4 {
+    color: white;
+    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+    font-weight: 600;
+    margin: 0;
+}
+
+[class^="card-flutuante-"] .card-header p,
+.tunel-card-header p, .coop-card-header p, .cert-card-header p {
+    color: #d4ecd4;
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    margin-top: 6px;
+}
+
+[class^="card-flutuante-"] .card-content,
+.tunel-card-content, .coop-card-content, .cert-card-content {
+    padding: clamp(16px, 3vw, 24px);
+}
+
+[class^="card-flutuante-"] .descricao,
+.tunel-descricao, .coop-descricao, .cert-descricao {
+    font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+    line-height: 1.5;
+    color: #1e2a1e;
+    text-align: justify;
+}
+
+[class^="card-flutuante-"] .destaque,
+.gourmet-destaque, .irrigacao-destaque, .monitoramento-destaque,
+.bambu-destaque, .captacao-destaque, .compostagem-destaque,
+.reciclavel-destaque, .turma-destaque, .plano-destaque,
+.cert-destaque, .led-destaque {
+    padding: clamp(10px, 2vw, 12px);
+    border-radius: 12px;
+    margin: 16px 0;
+}
+
+[class^="card-flutuante-"] .destaque p,
+[class^="card-flutuante-"] .destaque p {
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
+    line-height: 1.5;
+}
+
+.tunel-topicos {
+    font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+    line-height: 1.6;
+    color: #2c3e2b;
+    text-align: justify;
+}
+
+hr {
+    margin: 16px 0 12px;
+    border: none;
+    height: 1px;
+}
+
+.vantagens-destaque, .desvantagens-destaque {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin: 16px 0;
+}
+
+.espectro-box {
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+    height: 8px;
+    border-radius: 4px;
+    margin: 16px 0;
+}
+
+[class^="card-flutuante-"] .fonte,
+.tunel-fonte, .coop-fonte, .cert-fonte,
+.gourmet-fonte, .irrigacao-fonte, .monitoramento-fonte,
+.bambu-fonte, .captacao-fonte, .compostagem-fonte,
+.reciclavel-fonte, .turma-fonte, .plano-fonte,
+.vertical-fonte, .garrafa-fonte, .led-fonte {
+    font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+    text-align: right;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* Separador decorativo */
+.separador-perfil {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #2ecc71, #f39c12, #e74c3c, transparent);
+    margin: 50px 0 30px 0;
+}
+
+/* ========== NEWSLETTER ========== */
+.newsletter {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    padding: clamp(30px, 8vw, 48px) clamp(20px, 5vw, 32px);
+    text-align: center;
+    margin: 60px 0;
+    box-shadow: 0 10px 30px rgba(46, 204, 113, 0.3);
+}
+
+.newsletter h3 {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    color: white;
+    margin-bottom: 12px;
+}
+
+.newsletter p {
+    color: white;
+    opacity: 0.95;
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+}
+
+.newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.newsletter-form input {
+    padding: 14px 20px;
+    border: none;
+    width: clamp(240px, 60vw, 280px);
+    font-size: 1rem;
+}
+
+.newsletter-form button {
+    background: #f39c12;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    background: #e67e22;
+    transform: scale(1.02);
+}
+
+/* ========== FOOTER ========== */
+footer {
+    background: #0f2a0f;
+    color: #ccc;
+    padding: 40px 0;
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo h3 {
+    color: #f9c74f;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+}
+
+.footer-logo p {
+    font-size: 0.7rem;
+}
+/* 
+.footer-links {
+    display: flex;
+    gap: clamp(12px, 4vw, 24px);
+    flex-wrap: wrap;
+} */
+/* 
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+} */
+/* 
+.footer-links a:hover {
+    color: #f9c74f;
+} */
+
+.footer-copy p {
+    font-size: clamp(0.65rem, 2vw, 0.8rem);
+}
+
+.btn-voltar {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    text-decoration: none;
+    padding: clamp(10px, 2.5vw, 14px) clamp(20px, 5vw, 32px);
+    font-weight: 700;
+    display: inline-block;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+}
+
+.btn-voltar:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4);
+}
+
+/* Scroll reveal */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Acessibilidade */
+@media (prefers-contrast: high) {
+    .vantagens-card, .desvantagens-card {
+        border: 3px solid black;
+    }
+    .btn-voltar, .newsletter-form button {
+        border: 2px solid black;
+    }
+}
+
+button:focus, a:focus, input:focus, select:focus {
+    outline: 3px solid #f39c12;
+    outline-offset: 2px;
+}
+
+/* ===== MEDIA QUERIES PARA CARDS FLUTUANTES EM DISPOSITIVOS MÓVEIS ===== */
+@media (max-width: 768px) {
+    [class^="card-flutuante-"] {
+        width: 85vw;
+        max-width: 350px;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+    }
+    
+    [class*="flutuante"]:hover [class^="card-flutuante-"] {
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    [class^="card-flutuante-"]::after,
+    [class^="card-flutuante-"]::before {
+        left: 50%;
+    }
+    
+    .solucoes-mini {
+        gap: 15px;
+    }
+    
+    .solucao-mini-card {
+        min-width: 140px;
+    }
+    
+    .perfil-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .footer-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .comparativo-grid {
+        gap: 20px;
+    }
+    
+    .solucoes-mini {
+        flex-direction: column;
+    }
+    
+    .solucao-mini-card {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    [class^="card-flutuante-"] {
+        width: 90vw;
+        max-width: 320px;
+    }
+    
+    .perfil-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 380px) {
+    [class^="card-flutuante-"] {
+        width: 95vw;
+        max-width: 300px;
+    }
+    
+    .vantagens-card .lista-itens li, 
+    .desvantagens-card .lista-itens li {
+        font-size: 0.7rem;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    [class^="card-flutuante-"] {
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+}
